@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPS | Ethiopia Professional Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #080808;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(212, 175, 55, 0.2);
+            --gold: #D4AF37;
+            --gold-hover: #f1c40f;
+            --text-light: #F5F5F7;
+            --text-muted: #A1A1A6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header / Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(8, 8, 8, 0.85);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo-container img {
+            height: 40px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--gold), #996515);
+            color: #000;
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 10% 60px;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, rgba(8,8,8,1) 70%);
+        }
+
+        .hero-logo {
+            width: 140px;
+            height: auto;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.3));
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #A1A1A6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+
+        /* General Section Styling */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--gold);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* About Section */
+        .about-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 30px;
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Portfolio Grid Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            transition: transform 0.3s, border-color 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+        }
+
+        .portfolio-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .portfolio-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .link-text {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Packages Grid */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .package-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px 30px;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .package-card.popular {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.03);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            right: 25px;
+            background: var(--gold);
+            color: #000;
+            padding: 2px 12px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 15px 0;
+        }
+
+        .package-features {
+            list-style: none;
+            margin: 25px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .package-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .package-features li::before {
+            content: "✓";
+            color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background: #040404;
+            padding: 50px 8%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .footer-content h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .contact-info a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo-container">
+            <img src="logo.png" alt="EPS Logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#packages">Packages</a></li>
+        </ul>
+        <!-- Direct Phone Call Action -->
+        <a href="tel:+251940460228" class="cta-btn">Book Call</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Main Front Page Logo -->
+        <img src="logo.png" alt="Ethiopia Professional Studio Logo" class="hero-logo">
+        <p>ETHIOPIA PROFESSIONAL STUDIO</p>
+        <h1>Elevate Your Brand.<br>Drive Real Sales.</h1>
+        <p>We combine high-end cinematic visual production with strategic video marketing to turn viewers into loyal customers.</p>
+        <a href="tel:+251940460228" class="cta-btn">Book Call Now</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-container">
+            <div class="section-title">
+                <p>Crafting Visuals That Convert</p>
+                <h2>About EPS</h2>
+            </div>
+            <p style="color: var(--text-muted);">
+                At Ethiopia Professional Studio (EPS), based in Addis Ababa, we believe that great visuals are powerful business tools. We specialize in high-impact video production and social media content tailored for growth, helping brands build an unmistakable online presence.
+            </p>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <h3>20+</h3>
+                    <p>Businesses Partnered</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100+</h3>
+                    <p>Videos Produced</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Growth Focus</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <div class="section-title">
+            <p>Our Latest Work</p>
+            <h2>Featured Client Projects</h2>
+        </div>
+        <div class="portfolio-grid">
+            
+            <a href="https://www.tiktok.com/@luxeunion.et?_r=1&_t=ZN-98R8Jc5RFDz" target="_blank" class="portfolio-card">
+                <span class="portfolio-tag">Matchmaking & Lifestyle</span>
+                <h3>Luxe Union</h3>
+                <p>Elegant visual storytelling and aesthetic content curation tailored for high-end connection.</p>
+                <span class="link-text">Watch on TikTok →</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@rivoniaeatery?_r=1&_t=ZN-98R8KaX7uqo" target="_blank" class="portfolio-card">
+                <span class="portfolio-tag">Restaurant & Food</span>
+                <h3>Rivonia Eatery</h3>
+                <p>Engagement-driven video marketing, mouth-watering videography, and giveaway campaigns.</p>
+                <span class="link-text">Watch on TikTok →</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@zaim.et?_r=1&_t=ZN-98R8LXt1LPi" target="_blank" class="portfolio-card">
+                <span class="portfolio-tag">Personal Brand</span>
+                <h3>Mami Zaim</h3>
+                <p>Authority-building personal brand content, dynamic editing, and audience connection.</p>
+                <span class="link-text">Watch on TikTok →</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@vintagecardetailing?_r=1&_t=ZN-98RH8rz6vJO" target="_blank" class="portfolio-card">
+                <span class="portfolio-tag">Automotive & Detailing</span>
+                <h3>Vintage Car Detailing</h3>
+                <p>High-contrast, sleek car detailing visuals showcasing premium vehicle transformations.</p>
+                <span class="link-text">Watch on TikTok →</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@dreamfinishing.s?_r=1&_t=ZN-98RHCxqhQZi" target="_blank" class="portfolio-card">
+                <span class="portfolio-tag">Interior & Ceramics</span>
+                <h3>Dream Finishing</h3>
+                <p>Sophisticated ceramic and interior finishing showcases built for luxury interior appeal.</p>
+                <span class="link-text">Watch on TikTok →</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@timelessbeautysalon_?_r=1&_t=ZN-98RHF2Dyl5q" target="_blank" class="portfolio-card">
+                <span class="portfolio-tag">Beauty & Hair Salon</span>
+                <h3>Timeless Beauty Salon</h3>
+                <p>Glamour-focused salon transformations, aesthetic hair care reels, and brand storytelling.</p>
+                <span class="link-text">Watch on TikTok →</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages">
+        <div class="section-title">
+            <p>TikTok Focused Growth</p>
+            <h2>Social Media Marketing Packages</h2>
+        </div>
+        <div class="packages-grid">
+            
+            <div class="package-card">
+                <h3>Standard</h3>
+                <div class="price">25,000 <span style="font-size: 1rem; color: var(--text-muted);">ETB / mo</span></div>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Best for small businesses wanting consistent, high-quality presence.</p>
+                <ul class="package-features">
+                    <li>12 TikTok videos (3 / week)</li>
+                    <li>Professional editing & captions</li>
+                    <li>Hashtag & trend research</li>
+                    <li>Content calendar planning</li>
+                    <li>Monthly basic performance summary</li>
+                </ul>
+            </div>
+
+            <div class="package-card popular">
+                <div class="popular-badge">POPULAR</div>
+                <h3>Advanced</h3>
+                <div class="price">35,000 <span style="font-size: 1rem; color: var(--text-muted);">ETB / mo</span></div>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Best for growing brands aiming for reach & audience engagement.</p>
+                <ul class="package-features">
+                    <li>16 TikTok videos (4 / week)</li>
+                    <li>Strategy-based content creation</li>
+                    <li>Monthly performance report with insights</li>
+                    <li>Content calendar & optimization</li>
+                </ul>
+            </div>
+
+            <div class="package-card">
+                <h3>Premium</h3>
+                <div class="price">40,000 <span style="font-size: 1rem; color: var(--text-muted);">ETB / mo</span></div>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Best for luxury brands seeking maximum sales conversion.</p>
+                <ul class="package-features">
+                    <li>20 TikTok videos (5 / week)</li>
+                    <li>Priority content scheduling & posting</li>
+                    <li>Detailed analytics + monthly strategy call</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer>
+        <div class="footer-content">
+            <h3>Ethiopia Professional Studio</h3>
+            <div class="contact-info">
+                <p>📍 Addis Ababa, Ethiopia</p>
+                <p>📧 Ethiopianprofessionalstudio@gmail.com</p>
+                <p>📞 <a href="tel:+251940460228">+251 940 460 228</a></p>
+            </div>
+            <p class="copyright">&copy; 2026 Ethiopia Professional Studio (EPS). All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
